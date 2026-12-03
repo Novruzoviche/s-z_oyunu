@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Söz Dünyası</string>
+    <string name="nav_play">Oyna</string>
+    <string name="nav_library">Kitabxana</string>
+    <string name="nav_store">Mağaza</string>
+    <string name="nav_profile">Profil</string>
+    <string name="btn_hint">İpucu - 100 Jeton</string>
+    <string name="btn_retry">Yenidən Cəhd - 50 Jeton</string>
+    <string name="btn_support_ad">Dəstək - Reklama Bax</string>
+    <string name="cd_settings">Ayarlar</string>
+    <string name="cd_back">Geri</string>
+    <string name="cd_backspace">Sil</string>
+    <string name="cd_coins">Jeton</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Söz Dünyası",
+  "description": "Azərbaycan dilində 50 bölümlük söz tapmaca oyunu: klassik bilik sualları, deyimlər, şeirlər və tarix artefaktları.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

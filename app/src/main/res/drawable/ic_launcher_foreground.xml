@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer eastern eight-pointed star frame in gold -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M54,23L61.5,33.5L74,33L74.5,45.5L85,54L74.5,62.5L74,75L61.5,74.5L54,85L46.5,74.5L34,75L33.5,62.5L23,54L33.5,45.5L34,33L46.5,33.5Z" />
+    <!-- Inner deep navy medallion -->
+    <path
+        android:fillColor="#0A1628"
+        android:pathData="M54,27L60,36L71,36L71,47L80,54L71,61L71,72L60,72L54,81L48,72L37,72L37,61L28,54L37,47L37,36L48,36Z" />
+    <!-- Stylized open book & flame emblem in luminous gold -->
+    <path
+        android:fillColor="#F5D77A"
+        android:pathData="M54,36C56.8,41.2 59.2,45.5 59.2,49.8C59.2,52.8 56.9,55.2 54,55.2C51.1,55.2 48.8,52.8 48.8,49.8C48.8,45.5 51.2,41.2 54,36ZM38,53.5L52.5,58.2V71.2L38,66.5V53.5ZM70,53.5L55.5,58.2V71.2L70,66.5V53.5Z" />
+</vector>

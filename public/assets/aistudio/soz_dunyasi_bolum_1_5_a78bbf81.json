@@ -1,0 +1,1293 @@
+{
+  "game_title": "Söz Dünyası",
+  "language": "az",
+  "total_chapters_in_pack": 5,
+  "total_questions": 175,
+  "chapters": [
+    {
+      "chapter_id": 1,
+      "title": "Qədim Bakı və Tarix",
+      "theme": "Azərbaycan tarixi və paytaxt Bakı",
+      "artifact_book": {
+        "title": "Qədim Bakı Salnaməsi",
+        "subtitle": "İçərişəhərdən Atəşgaha tarixi irs",
+        "unlocked_content": "Bakının simvolu sayılan Qız Qalası XII əsrdə memar Məsud Davud oğlu tərəfindən inşa edilmişdir. Atəşgah məbədi isə əsrlər boyu təbii qaz alovunun sönmədiyi müqəddəs ocaq kimi tanınıb."
+      },
+      "stages": [
+        {
+          "stage_id": 1,
+          "letter_count": 5,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Azərbaycanın şərqini yuyan dünyanın ən böyük gölü",
+              "answer": "XƏZƏR"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Bakıda güclü əsən təbiət hadisəsi; 'Küləklər ...'",
+              "answer": "ŞƏHƏR"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Şirvanşahların Bakıdakı möhtəşəm iqamətgahı",
+              "answer": "SARAY"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Abşerondakı qədim Atəşgahın aid olduğu tikili növü",
+              "answer": "MƏBƏD"
+            },
+            {
+              "id": 5,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Vaxt ...dır, onu boşuna xərcləmə'",
+              "answer": "QIZIL"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Keçmiş hadisələri öyrənən elm sahəsi",
+              "answer": "TARİX"
+            },
+            {
+              "id": 7,
+              "type": "poem",
+              "question": "Məşhur misra: 'Küləklər şəhəridir qədim ...' (Bakı əvəzinə dənizlə bağlı söz: sahil ...)",
+              "answer": "DƏNİZ"
+            }
+          ]
+        },
+        {
+          "stage_id": 2,
+          "letter_count": 7,
+          "difficulty": "cetin",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Suraxanıdakı tarixi alov məbədinin adı",
+              "answer": "ATƏŞGAH"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "İçərişəhərin dövrəsindəki müdafiə divarları və ...",
+              "answer": "QALALAR"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Qədim zamanlardan nəsildən-nəslə keçən sözlü hekayə",
+              "answer": "RƏVAYƏT"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Böyüklərin gənclərə verdiyi öyüd və yol göstərici söz",
+              "answer": "NƏSİHƏT"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Tarixi əhəmiyyətə malik qədim Azərbaycan ... (məsələn, Şirvanşahlar)",
+              "answer": "DÖVLƏTİ"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Azərbaycan tarixində XVIII əsr feodal dövlət qurumu",
+              "answer": "XANLIĞI"
+            },
+            {
+              "id": 7,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Keçmişini bilməyən ... qura bilməz'",
+              "answer": "GƏLƏCƏK"
+            }
+          ]
+        },
+        {
+          "stage_id": 3,
+          "letter_count": 6,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Vətənin azadlığı və rəmzi sayılan üçrəngli simvol",
+              "answer": "BAYRAQ"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Üzərində yaşadığımız müqəddəs Vətən ...",
+              "answer": "TORPAQ"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Qədim məscidlərin yanında ucalan hündür qüllə",
+              "answer": "MİNARƏ"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Memarlıqda yarımkürə formalı dam örtüyü",
+              "answer": "GÜNBƏZ"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Şərq memarlığında rəngli şüşəli taxta pəncərə sənəti",
+              "answer": "ŞƏBƏKƏ"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Azərbaycanın qədim tarixi vilayəti (Şamaxı mərkəzli)",
+              "answer": "ŞİRVAN"
+            },
+            {
+              "id": 7,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Qəhrəman xalqın tarixi ... ilə yazılır'",
+              "answer": "QƏLƏBƏ"
+            }
+          ]
+        },
+        {
+          "stage_id": 4,
+          "letter_count": 5,
+          "difficulty": "cetin",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Qədim döyüşçülərin əlinə tutduğu müdafiə aləti; qalxan mənasında",
+              "answer": "SİPƏR"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Döyüş zamanı bədəni qoruyan dəmir geyim",
+              "answer": "ZİREH"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Tikilidə ağırlığı saxlayan şaquli dayaq",
+              "answer": "SÜTUN"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Qədimdə hökmdarların fərman və yazılı müraciəti",
+              "answer": "XİTAB"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Tarixi hadisələrin baş verdiyi yer və mühit",
+              "answer": "MƏKAN"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Keçmişdən bu günə axan ölçü vahidi",
+              "answer": "ZAMAN"
+            },
+            {
+              "id": 7,
+              "type": "idiom",
+              "question": "Klassik hikmət: 'Hər dövrün öz ... və öz hökmü var'",
+              "answer": "DÖVRƏ"
+            }
+          ]
+        },
+        {
+          "stage_id": 5,
+          "letter_count": 7,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Başqa ölkələrə və şəhərlərə edilən gəzinti",
+              "answer": "SƏYAHƏT"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Qədim Bakının məşhur samovarlı çay mədəniyyəti cihazı",
+              "answer": "SAMOVAR"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Novruz bayramının əsas şirniyyatı",
+              "answer": "PAXLAVA"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Gəmilərdə çalışan və dənizləri fəth edən peşə sahibi",
+              "answer": "DƏNİZÇİ"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "İgidliyi ilə seçilən cəsur döyüşçülər",
+              "answer": "İGİDLƏR"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Ölkəmizin sərhədlərini qoruyub saxlayan mərd övladlar (fel forması)",
+              "answer": "QORUYAR"
+            },
+            {
+              "id": 7,
+              "type": "poem",
+              "question": "Şeir motivi: 'Qəlbdə yaşayan şirin ...'",
+              "answer": "ARZULAR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": 2,
+      "title": "Muğam və Musiqi",
+      "theme": "Azərbaycan musiqisi, muğam və alətlər",
+      "artifact_book": {
+        "title": "Muğam Sirləri",
+        "subtitle": "Tardan kamançaya milli musiqi irsi",
+        "unlocked_content": "Azərbaycan muğamı 2003-cü ildə UNESCO-nun Bəşəriyyətin Qeyri-Maddi Mədəni İrsi siyahısına daxil edilmişdir. Üzeyir Hacıbəyli 1908-ci ildə Şərqdə ilk opera olan 'Leyli və Məcnun'u yaratmışdır."
+      },
+      "stages": [
+        {
+          "stage_id": 1,
+          "letter_count": 5,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Azərbaycanın əsas klassik şifahi-ənənəvi musiqi janrı",
+              "answer": "MUĞAM"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Kamanla çalınan əsas muğam alətlərindən biri (qısa adı: ...ça)",
+              "answer": "KAMAN"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Xanəndələrin əlində tutduğu zərb musiqi aləti",
+              "answer": "QAVAL"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Toy və şənliklərdə çalınan nəfəsli milli alət",
+              "answer": "ZURNA"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Qədim çoban nəfəs aləti",
+              "answer": "TÜTƏK"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Musiqi ilə oxunan mahnı, avaz",
+              "answer": "NƏĞMƏ"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Musiqi yaratmaq və ifa etmək bacarığı; yaradıcılıq sahəsi",
+              "answer": "SƏNƏT"
+            }
+          ]
+        },
+        {
+          "stage_id": 2,
+          "letter_count": 7,
+          "difficulty": "cetin",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Muğam oxuyan ustad sənətkar",
+              "answer": "XANƏNDƏ"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Dörd simli, kamanla çalınan zərif milli alət",
+              "answer": "KAMANÇA"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Xalq çalğı alətləri ifaçısı; saz və tar ustası",
+              "answer": "SAZƏNDƏ"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Muğam və şeir həvəskarlarının toplandığı ədəbi-musiqili yığıncaq",
+              "answer": "MƏCLİSİ"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Musiqidə səslərin yüksəklik və ahəng ardıcıllığı; muğamların əsas dayağı",
+              "answer": "LADLARI"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Azərbaycan muğam sənətinin beşiyi sayılan şəhər adı (ikinci halda: ...nın)",
+              "answer": "ŞUŞADAN"
+            },
+            {
+              "id": 7,
+              "type": "idiom",
+              "question": "Deyim: 'Həqiqi sənətkarı xalqın ... yaşadır'",
+              "answer": "SEVGİSİ"
+            }
+          ]
+        },
+        {
+          "stage_id": 3,
+          "letter_count": 6,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Muğam dəstgahının içindəki nəğməli vokal-instrumental hissə",
+              "answer": "TƏSNİF"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Qədim el şairlərinin və musiqiçilərinin yaratdığı qəhrəmanlıq əsəri",
+              "answer": "DASTAN"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Üzeyir Hacıbəylinin ilk operasının baş qəhrəmanı (oğlan adı)",
+              "answer": "MƏCNUN"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Musiqi və poeziya həvəskarlarının toplaşdığı yer",
+              "answer": "MƏCLİS"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Səhnədə musiqi və rəqslə göstərilən əsər (opera və ...)",
+              "answer": "BALETİ"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Musiqi alətlərinin çıxardığı xoş ...",
+              "answer": "SƏSLƏR"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Şuşanın rəmzi olan məşhur Xarı ... çiçəyi (musiqi festivalı adı)",
+              "answer": "BÜLBÜL"
+            }
+          ]
+        },
+        {
+          "stage_id": 4,
+          "letter_count": 5,
+          "difficulty": "cetin",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Yeddi əsas muğamdan biri (həm də nikah/sevinc ahəngli)",
+              "answer": "SEGAH"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Muğamın ritmik instrumental hissəsi (həm də 'çalar' deməkdir)",
+              "answer": "RƏNGİ"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Musiqi əsəri, melodiya kompozisiyası",
+              "answer": "BƏSTƏ"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Həm muğam şöbəsi, həm də yer/dərəcə mənasında söz",
+              "answer": "MƏQAM"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Musiqidə incə, oxşayıcı səs və nəvaziş",
+              "answer": "NƏVAZ"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Üzeyir Hacıbəylinin ilk operasının baş qəhrəmanı (qız adı)",
+              "answer": "LEYLİ"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Aşıq ədəbiyyatında dördlük şəklində qoşulan nəğmə janrı",
+              "answer": "QOŞMA"
+            }
+          ]
+        },
+        {
+          "stage_id": 5,
+          "letter_count": 7,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Bəstəkarın səsyazma və ya not proqramı kimi işlətdiyi rəqəmsal ...",
+              "answer": "PROQRAM"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Qəlbi oxşayan, səmimi dost münasibəti",
+              "answer": "DOSTLUQ"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "İnsanların bir-birinə olan etibarı və vəfası",
+              "answer": "SƏDAQƏT"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Sabaha olan işıqlı inam və gözlənti",
+              "answer": "ÜMİDLƏR"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Toy və bayramlarda musiqi ilə yaranan sevincə və ...",
+              "answer": "ŞADLIĞA"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Yarış və ya müsabiqədə qalibə verilən dəyərli hədiyyə",
+              "answer": "MÜKAFAT"
+            },
+            {
+              "id": 7,
+              "type": "poem",
+              "question": "Şeir motivi: 'Musiqinin oyatdığı incə ...'",
+              "answer": "HİSSLƏR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": 3,
+      "title": "Deyimlər və Atalar Sözləri",
+      "theme": "Azərbaycan xalq hikməti və frazeologiya",
+      "artifact_book": {
+        "title": "Xalq Hikməti",
+        "subtitle": "Əsrlərin sınağından çıxmış atalar sözləri",
+        "unlocked_content": "Azərbaycan folklorunda minlərlə atalar sözü və məsəl qorunub saxlanmışdır. Onlar xalqın əməksevərlik, səbir, dostluq və ədalət haqqında müdrik düşüncələrini əks etdirir."
+      },
+      "stages": [
+        {
+          "stage_id": 1,
+          "letter_count": 5,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "idiom",
+              "question": "Atalar sözü: '... səbir gətirər, tələsən uduzar'",
+              "answer": "SƏBİR"
+            },
+            {
+              "id": 2,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Evin bərəkəti qapıdan gələn ...dadır'",
+              "answer": "QONAQ"
+            },
+            {
+              "id": 3,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Ağac kökü üstə bitər, insan ... üstə'",
+              "answer": "VƏTƏN"
+            },
+            {
+              "id": 4,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Səhər tez duranın ruzisi ... olar'",
+              "answer": "BAHAR"
+            },
+            {
+              "id": 5,
+              "type": "idiom",
+              "question": "Atalar sözü: '... dəmirçinin əlində yumşalar'",
+              "answer": "DƏMİR"
+            },
+            {
+              "id": 6,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Halal zəhmətlə qazanılan ... şirin olar'",
+              "answer": "ÇÖRƏK"
+            },
+            {
+              "id": 7,
+              "type": "idiom",
+              "question": "Atalar sözü: 'İnsan ağlı və ... ilə ucalar'",
+              "answer": "BİLİK"
+            }
+          ]
+        },
+        {
+          "stage_id": 2,
+          "letter_count": 7,
+          "difficulty": "cetin",
+          "questions": [
+            {
+              "id": 1,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Yaxşılıq et, dənizə at, balıq bilməsə də, Xaliq ...' (qayıdar mənasında)",
+              "answer": "QAYIDAR"
+            },
+            {
+              "id": 2,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Çalışan adam həmişə hörmət ...'",
+              "answer": "QAZANAR"
+            },
+            {
+              "id": 3,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Sözünün ... bilən adam az danışar'",
+              "answer": "QİYMƏTİ"
+            },
+            {
+              "id": 4,
+              "type": "idiom",
+              "question": "Atalar sözü: 'İnsanı ucaldan onun yaxşı ...idir'",
+              "answer": "ƏMƏLLƏR"
+            },
+            {
+              "id": 5,
+              "type": "idiom",
+              "question": "Deyim: 'Çətin gündə dostun əsl ... üzə çıxar'",
+              "answer": "XİSLƏTİ"
+            },
+            {
+              "id": 6,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Zəhmət çəkməyən insan öz ... qazana bilməz'",
+              "answer": "UĞURUNU"
+            },
+            {
+              "id": 7,
+              "type": "idiom",
+              "question": "Hikmətli söz: 'Təcrübə həyatın ən böyük ...dir'",
+              "answer": "MÜƏLLİM"
+            }
+          ]
+        },
+        {
+          "stage_id": 3,
+          "letter_count": 6,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Hər kəsin ... öz əlindədir'",
+              "answer": "QİSMƏT"
+            },
+            {
+              "id": 2,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Qoca sözündə böyük ... gizlidir'",
+              "answer": "HİKMƏT"
+            },
+            {
+              "id": 3,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Kişinin ... onun namusudur'",
+              "answer": "QEYRƏT"
+            },
+            {
+              "id": 4,
+              "type": "idiom",
+              "question": "Atalar sözü: 'İlanın ağını da lənət, qarasını da' — zülmətə qarşı işıq: '... gecənin sonu səhərdir'",
+              "answer": "ZÜLMƏT"
+            },
+            {
+              "id": 5,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Xəncər yarası sağalar, ... yarası sağalmaz' (silah adı)",
+              "answer": "XƏNCƏR"
+            },
+            {
+              "id": 6,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Qılınc kəsməyəni söz kəsər'",
+              "answer": "QILINC"
+            },
+            {
+              "id": 7,
+              "type": "idiom",
+              "question": "Deyim: 'Döyüşdə cəsarət ən möhkəm ...dır'",
+              "answer": "QALXAN"
+            }
+          ]
+        },
+        {
+          "stage_id": 4,
+          "letter_count": 5,
+          "difficulty": "cetin",
+          "questions": [
+            {
+              "id": 1,
+              "type": "idiom",
+              "question": "Atalar sözü: 'Hər işdə bir ... almaq lazımdır'",
+              "answer": "İBRƏT"
+            },
+            {
+              "id": 2,
+              "type": "idiom",
+              "question": "Klassik ifadə: 'Çərxi-... dönər, haqq yerini tapar'",
+              "answer": "FƏLƏK"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Qədimdə ibrətamiz qısa hekayə və ya tapmaca",
+              "answer": "MƏSƏL"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Gizli sirlər, müəmmalar mənasında klassik söz",
+              "answer": "ƏSRAR"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Tam sakitlik, səs-küyün olmadığı hal",
+              "answer": "SÜKUN"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Səhər günəş doğmazdan əvvəlki qızartı",
+              "answer": "ŞƏFƏQ"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "İnsanın ləyaqəti, mənəvi təmizliyi",
+              "answer": "NAMUS"
+            }
+          ]
+        },
+        {
+          "stage_id": 5,
+          "letter_count": 7,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Qabaqcıl texnoloji vasitələrin ümumi adı",
+              "answer": "TEXNİKA"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Yarışlarda birinci yer tutan idmançı",
+              "answer": "ÇEMPİON"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Hava nəqliyyatı vasitəsi",
+              "answer": "TƏYYARƏ"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Səhər yeməyinin və ya bayramların ayrılmaz qidası",
+              "answer": "YUMURTA"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Tələbələrin biliklərini yoxlamaq üçün keçirilən sınaq",
+              "answer": "İMTAHAN"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Universiteti bitirən məzuna verilən rəsmi sənəd",
+              "answer": "DİPLOMU"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Cəmiyyətə, insanlara aid olan (məsələn, ... nəqliyyat)",
+              "answer": "İCTİMAİ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": 4,
+      "title": "Qarabağ və Təbiət",
+      "theme": "Qarabağ diyarı, flora və fauna",
+      "artifact_book": {
+        "title": "Qarabağ İnciləri",
+        "subtitle": "Cıdır düzündən Göygölə təbiət xəzinəsi",
+        "unlocked_content": "Qarabağ təkcə nadir təbiəti ilə deyil, həm də dünyaca məşhur Qarabağ atları və yalnız Şuşada bitən Xarıbülbül çiçəyi ilə tanınır."
+      },
+      "stages": [
+        {
+          "stage_id": 1,
+          "letter_count": 5,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Qarabağın gözəl rayonlarından biri (Bərdə, ...)",
+              "answer": "AĞDAM"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Həkəri çayının axdığı dağlıq rayonumuz",
+              "answer": "LAÇIN"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Dağlarda və meşələrdə yaşayan zərif buynuzlu heyvan",
+              "answer": "MARAL"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Ovçuluqda məşhur olan sürətli yırtıcı quş",
+              "answer": "ŞAHİN"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Dağlıq yerlərdə yaşayan əlvan lələkli çöl quşu",
+              "answer": "TURAC"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Yerdən qaynayıb çıxan təbii sərin su mənbəyi",
+              "answer": "BULAQ"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Baharda açan ətirli təbiət bəzəyi",
+              "answer": "ÇİÇƏK"
+            }
+          ]
+        },
+        {
+          "stage_id": 2,
+          "letter_count": 7,
+          "difficulty": "cetin",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Azərbaycanın dilbər guşəsi, Şuşa və Xankəndinin yerləşdiyi diyar",
+              "answer": "QARABAĞ"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Gəncə yaxınlığındakı zümrüd rəngli məşhur dağ gölü",
+              "answer": "GÖYGÖLÜ"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Azərbaycanın ən uzun çayı (bitişik: ...çayı)",
+              "answer": "KÜRÇAYI"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Cənub sərhədimiz boyu axan həsrət çayı (bitişik: ...çay)",
+              "answer": "ARAZÇAY"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Sıx ağacların yaratdığı yaşıl təbiət sahəsi",
+              "answer": "MEŞƏLƏR"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Dağların sərt daşlıq və sıldırım hissəsi",
+              "answer": "QAYALAR"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Ölkəmizin zəngin flora və faunasının ümumi mənzərəsi",
+              "answer": "TƏBİƏTİ"
+            }
+          ]
+        },
+        {
+          "stage_id": 3,
+          "letter_count": 6,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Azərbaycanın qədim şəhərlərindən biri, Tufandağın vətəni",
+              "answer": "QƏBƏLƏ"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Zirvələrdə qanad çalan güclü yırtıcı quş",
+              "answer": "QARTAL"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Çöllərin və düzənliklərin zərif, sürətli heyvanı",
+              "answer": "CEYRAN"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Əsrarəngiz təbiəti ilə seçilən Şəki şəhəri (...də)",
+              "answer": "ŞƏKİDƏ"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Novruzda böyüyən yaşıl buğda cücərtisi",
+              "answer": "SƏMƏNİ"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Novruz axşamlarında üstündən atlanılan od",
+              "answer": "TONQAL"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Yazın gəlişini müjdələyən milli bayram",
+              "answer": "NOVRUZ"
+            }
+          ]
+        },
+        {
+          "stage_id": 4,
+          "letter_count": 5,
+          "difficulty": "cetin",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Qırmızı-qonur rəngli, əsl Qarabağ atı cinsi rəngi",
+              "answer": "KƏHƏR"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Su olmayan, qumlu və isti geniş ərazi",
+              "answer": "SƏHRA"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Bir bölgənin uzunmüddətli hava şəraiti",
+              "answer": "İQLİM"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Uca gövdəli, uzunömürlü möhkəm meşə ağacı",
+              "answer": "PALID"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Gəncədə və Qarabağda bitən əzəmətli ağac",
+              "answer": "ÇİNAR"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Quşların uçmaq üçün istifadə etdiyi bədən üzvü",
+              "answer": "QANAD"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Səmadan torpağa yağan bərəkət damlaları",
+              "answer": "YAĞIŞ"
+            }
+          ]
+        },
+        {
+          "stage_id": 5,
+          "letter_count": 7,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Ana dilimizdə danışmaq və yazmaq tərzi",
+              "answer": "AZƏRİCƏ"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Xəzər dənizinə aid olan (məsələn, ... sahilləri)",
+              "answer": "XƏZƏRİN"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Küləklərin və dalğaların coşduğu böyük su sahəsi — dəniz ...",
+              "answer": "DALĞALI"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Çiçəkli və yaşıl otlu geniş düzənlik mənzərəsi",
+              "answer": "ÇƏMƏNLİ"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Buz kimi sərin dağ çaylarının ...",
+              "answer": "SULARIN"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Zirvəsi qarlı uca dağlar silsiləsi (məsələn, ... dağları)",
+              "answer": "QAFQAZI"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Vətənimizin hər qarışını sevən insanlar (məsələn, ... sevgi)",
+              "answer": "ÜRƏKDƏN"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": 5,
+      "title": "Ədəbiyyat və Şeir",
+      "theme": "Azərbaycan şairləri, yazıçılar və bədii söz",
+      "artifact_book": {
+        "title": "Söz Xəzinəsi",
+        "subtitle": "Nizamidən Səməd Vurğuna poeziya dünyası",
+        "unlocked_content": "Nizami Gəncəvinin 'Xəmsə'si dünya ədəbiyyatının zirvələrindən biridir. Səməd Vurğunun 'Azərbaycan' şeiri isə hər bir azərbaycanlının yaddaşında əbədi yer tutub."
+      },
+      "stages": [
+        {
+          "stage_id": 1,
+          "letter_count": 5,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Oxumaq və öyrənmək üçün ən yaxşı dost",
+              "answer": "KİTAB"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Yazı yazmaq üçün istifadə olunan alət",
+              "answer": "QƏLƏM"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Şeirin hər bir ayrıca sətri",
+              "answer": "MİSRA"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "'Hophopnamə'nin müəllifi, böyük satirik şair Mirzə Ələkbər ...",
+              "answer": "SABİR"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "İnsanın yaşadığı zaman, ömür yolu",
+              "answer": "HƏYAT"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Yaşadığımız planet və insanların aləmi",
+              "answer": "DÜNYA"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Soruşulan fikrə verilən qarşılıq",
+              "answer": "CAVAB"
+            }
+          ]
+        },
+        {
+          "stage_id": 2,
+          "letter_count": 7,
+          "difficulty": "cetin",
+          "questions": [
+            {
+              "id": 1,
+              "type": "poem",
+              "question": "Nizaminin əsəri: 'Sirlər xəzinəsi'ndə hər misra dərin ... daşıyır",
+              "answer": "MƏNALAR"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Bədii ədəbiyyatda kiçik həcmli nəsr əsəri, rəvayət",
+              "answer": "HEKAYƏT"
+            },
+            {
+              "id": 3,
+              "type": "poem",
+              "question": "Məhəmməd Füzulinin qəzəllərində əsas mövzu: ilahi eşq və ...",
+              "answer": "HİCRANI"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Ədəbiyyat yaradan yazıçı və şairlər",
+              "answer": "ƏDİBLƏR"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Kitabı oxuyarkən səhifələri çevirmək əmri",
+              "answer": "VƏRƏQLƏ"
+            },
+            {
+              "id": 6,
+              "type": "poem",
+              "question": "Şeir motivi: 'El bilir ki, sən mənimsən, doğma ...'",
+              "answer": "DİYARIM"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Qədimdə şairlərin şeirlər toplusunun adı (yiyəlik halda)",
+              "answer": "DİVANIN"
+            }
+          ]
+        },
+        {
+          "stage_id": 3,
+          "letter_count": 6,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Məktəbdə dərs oxuyan uşaq",
+              "answer": "ŞAGİRD"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Ali məktəbdə təhsil alan gənc",
+              "answer": "TƏLƏBƏ"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "İçinə qeydlər və tapşırıqlar yazılan vərəqli ləvazimat",
+              "answer": "DƏFTƏR"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Roman və hekayələr yazan sənətkar",
+              "answer": "YAZIÇI"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Bilik öyrənilən təhsil ocağı",
+              "answer": "MƏKTƏB"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Fırça və boyalarla tablolar yaradan sənətkar",
+              "answer": "RƏSSAM"
+            },
+            {
+              "id": 7,
+              "type": "poem",
+              "question": "Dövlət himni: 'Ey qəhrəman övladın şanlı ...'",
+              "answer": "VƏTƏNİ"
+            }
+          ]
+        },
+        {
+          "stage_id": 4,
+          "letter_count": 5,
+          "difficulty": "cetin",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Nizami Gəncəvinin beş poemadan ibarət məşhur toplusu",
+              "answer": "XƏMSƏ"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Şərq poeziyasında şeirlərin toplandığı əsər toplusu",
+              "answer": "DİVAN"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "Klassik Şərq ədəbiyyatında dörd misralıq fəlsəfi şeir",
+              "answer": "RÜBAİ"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Füzulinin ən məşhur olduğu klassik lirik şeir janrı",
+              "answer": "QƏZƏL"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Qafiyəli və ahəngdar bədii söz nümunəsi",
+              "answer": "ŞEİRİ"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Nizami Gəncəvinin adına bağlanan ədəbi ... (nizam-intizam)",
+              "answer": "NİZAM"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Sözün qüdrəti, qəlbdə oyatdığı hiss və ...",
+              "answer": "QƏLBİ"
+            }
+          ]
+        },
+        {
+          "stage_id": 5,
+          "letter_count": 7,
+          "difficulty": "asan",
+          "questions": [
+            {
+              "id": 1,
+              "type": "classic",
+              "question": "Çox sevilən şairlərin xalq arasında yayılan ...",
+              "answer": "ŞEİRLƏR"
+            },
+            {
+              "id": 2,
+              "type": "classic",
+              "question": "Kitabların üzərində yazılan əsər ...",
+              "answer": "BAŞLIĞI"
+            },
+            {
+              "id": 3,
+              "type": "classic",
+              "question": "İnsanın fikrini ifadə etmək üçün işlətdiyi kəlmələr",
+              "answer": "SÖZLƏRİ"
+            },
+            {
+              "id": 4,
+              "type": "classic",
+              "question": "Oxucuların gözəl əsərlərdən aldığı mənəvi ...",
+              "answer": "ZÖVQLƏR"
+            },
+            {
+              "id": 5,
+              "type": "classic",
+              "question": "Şagirdlərin sevdiyi əyləncəli və öyrədici ...",
+              "answer": "OYUNLAR"
+            },
+            {
+              "id": 6,
+              "type": "classic",
+              "question": "Yazıçı və şairlərin qələmindən çıxan bədii ...",
+              "answer": "ƏSƏRLƏR"
+            },
+            {
+              "id": 7,
+              "type": "classic",
+              "question": "Hər bir şairin ilham mənbəyi olan doğma ...",
+              "answer": "VƏTƏNİM"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
