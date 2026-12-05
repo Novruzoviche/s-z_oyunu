@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Cloud-synced progress and badge summary for an authenticated player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Player display name." },
+        "coins": { "type": "integer", "description": "Current coin balance." },
+        "totalWordsSolved": { "type": "integer", "description": "Total words solved." },
+        "totalStagesCompleted": { "type": "integer", "description": "Total stages completed." },
+        "currentStreak": { "type": "integer", "description": "Current daily streak count." },
+        "longestStreak": { "type": "integer", "description": "Longest daily streak achieved." },
+        "badges": { "type": "array", "description": "Unlocked badge identifiers." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "coins", "totalWordsSolved", "totalStagesCompleted", "currentStreak", "longestStreak", "badges", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly visible non-PII player ranking entry for weekly and overall leaderboards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "totalScore": { "type": "integer", "description": "Cumulative all-time points." },
+        "weeklyScore": { "type": "integer", "description": "Points earned in the active ISO week." },
+        "weekKey": { "type": "string", "description": "ISO week identifier such as 2026-W49." },
+        "wordsSolved": { "type": "integer", "description": "Total solved words." },
+        "streak": { "type": "integer", "description": "Current daily play streak." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "totalScore", "weeklyScore", "weekKey", "wordsSolved", "streak", "createdAt", "updatedAt"]
+    },
+    "RaceRoom": {
+      "title": "RaceRoom",
+      "description": "Real-time head-to-head friend race room with shared deterministic stage seed.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string", "description": "Room creator UID." },
+        "hostName": { "type": "string", "description": "Host display name." },
+        "guestUid": { "type": "string", "description": "Joining friend UID." },
+        "guestName": { "type": "string", "description": "Guest display name." },
+        "stageSeed": { "type": "integer", "description": "Deterministic puzzle seed shared by both players." },
+        "questionCount": { "type": "integer", "description": "Number of questions in the race (5)." },
+        "hostSolved": { "type": "integer", "description": "Questions solved by host." },
+        "guestSolved": { "type": "integer", "description": "Questions solved by guest." },
+        "hostElapsedMs": { "type": "integer", "description": "Host elapsed milliseconds." },
+        "guestElapsedMs": { "type": "integer", "description": "Guest elapsed milliseconds." },
+        "status": { "type": "string", "enum": ["waiting", "playing", "finished"], "description": "Current room lifecycle state." },
+        "winnerUid": { "type": "string", "description": "Winning player UID once finished." },
+        "participantUids": { "type": "array", "description": "List of 1 or 2 participant UIDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["hostUid", "hostName", "stageSeed", "questionCount", "hostSolved", "guestSolved", "hostElapsedMs", "guestElapsedMs", "status", "participantUids", "createdAt", "updatedAt"]
+    },
+    "QuestionSubmission": {
+      "title": "QuestionSubmission",
+      "description": "Player-submitted Azerbaijani puzzle question awaiting moderator approval.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Submitting user UID." },
+        "authorName": { "type": "string", "description": "Submitting user display name." },
+        "questionType": { "type": "string", "enum": ["classic", "idiom", "poem", "synonym", "antonym", "dialect"], "description": "Question category." },
+        "questionText": { "type": "string", "description": "Question prompt text." },
+        "answer": { "type": "string", "description": "Normalized 5 to 7 letter Azerbaijani answer." },
+        "wordInfo": { "type": "string", "description": "Short educational explanation about the word." },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "Moderation status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["authorId", "authorName", "questionType", "questionText", "answer", "wordInfo", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player profile progress document."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Weekly and all-time public ranking entries."
+    },
+    "/race_rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/RaceRoom" },
+      "description": "Real-time head-to-head friend race rooms."
+    },
+    "/question_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/QuestionSubmission" },
+      "description": "Community question proposals and approved community questions."
+    }
+  }
+}

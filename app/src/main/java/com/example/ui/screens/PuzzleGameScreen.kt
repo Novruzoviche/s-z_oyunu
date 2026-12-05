@@ -37,12 +37,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Backspace
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.AutoStories
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.FilterAlt
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lightbulb
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.MonetizationOn
+import androidx.compose.material.icons.rounded.Spellcheck
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -77,7 +80,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.example.R
 import com.example.data.AzLocale
+import com.example.data.PuzzleMode
 import com.example.data.StageDifficulty
+import com.example.firebase.RaceRoomDoc
 import com.example.ui.components.OrnateGoldCard
 import com.example.ui.theme.BakuCrimson
 import com.example.ui.theme.BakuCrimsonSoft
@@ -87,25 +92,32 @@ import com.example.ui.theme.BakuGold
 import com.example.ui.theme.BakuGoldLight
 import com.example.ui.theme.BakuGoldSoft
 import com.example.ui.theme.BakuIvory
+import com.example.ui.theme.BakuKeyText
 import com.example.ui.theme.BakuMuted
 import com.example.ui.theme.BakuNavyCard
 import com.example.ui.theme.BakuNavyDeep
 import com.example.ui.theme.BakuNavyElevated
+import com.example.ui.theme.BakuNavyKeyBright
 import com.example.ui.theme.BakuNavySurface
+import com.example.ui.theme.SeasonalCyan
 import com.example.viewmodel.ActivePuzzleState
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
 fun PuzzleGameScreen(
     puzzle: ActivePuzzleState,
+    activeRaceRoom: RaceRoomDoc?,
+    currentUserId: String,
     onBack: () -> Unit,
     onSelectRow: (Int) -> Unit,
     onSelectCell: (Int, Int) -> Unit,
     onKeyPress: (String) -> Unit,
     onBackspace: () -> Unit,
-    onHintClick: () -> Unit,
-    onRetryClick: () -> Unit,
-    onSupportAdClick: () -> Unit,
+    onOneLetterHelper: () -> Unit,
+    onAllRowsHelper: () -> Unit,
+    onFilterKeyboardHelper: () -> Unit,
+    onRevealWordHelper: () -> Unit,
     onNextStage: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -115,6 +127,13 @@ fun PuzzleGameScreen(
     val solvedCount = puzzle.solvedRows.size
     val progressFraction = if (totalQuestions > 0) solvedCount.toFloat() / totalQuestions else 0f
     val activeQuestion = puzzle.stage.questions.getOrNull(puzzle.activeRowIndex)
+    val allowedKeyboardLetters: Set<Char>? = if (
+        activeQuestion != null && puzzle.activeRowIndex in puzzle.filteredKeyboardRows
+    ) {
+        AzLocale.upper(activeQuestion.answer).toSet()
+    } else {
+        null
+    }
     val boardListState = rememberLazyListState()
 
     LaunchedEffect(puzzle.activeRowIndex) {
@@ -163,32 +182,75 @@ fun PuzzleGameScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    val headerTitle = when (puzzle.mode) {
+                        PuzzleMode.CHAPTER -> "Bölüm ${puzzle.chapterId} • Etap ${puzzle.stage.stageId}/5"
+                        else -> puzzle.chapterTitle
+                    }
                     Text(
-                        text = "Bölüm ${puzzle.chapterId} • Etap ${puzzle.stage.stageId}/5",
+                        text = headerTitle,
                         style = MaterialTheme.typography.titleMedium.copy(
                             color = BakuIvory,
-                            fontSize = 14.sp,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.Bold
                         ),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
                     )
 
-                    val diffColor = if (puzzle.stage.difficulty == StageDifficulty.EASY) BakuEmerald else BakuGoldLight
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = diffColor.copy(alpha = 0.16f),
-                        border = BorderStroke(1.dp, diffColor.copy(alpha = 0.7f))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = "${puzzle.stage.difficulty.displayLabel} • $solvedCount/$totalQuestions",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                color = diffColor,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 11.sp
-                            ),
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-                        )
+                        if (puzzle.isTimerActive) {
+                            val mins = puzzle.elapsedSeconds / 60
+                            val secs = puzzle.elapsedSeconds % 60
+                            val formattedTime = String.format(Locale.US, "%02d:%02d", mins, secs)
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = SeasonalCyan.copy(alpha = 0.18f),
+                                border = BorderStroke(1.dp, SeasonalCyan.copy(alpha = 0.7f)),
+                                modifier = Modifier.testTag("puzzle_timer_pill")
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Timer,
+                                        contentDescription = null,
+                                        tint = SeasonalCyan,
+                                        modifier = Modifier.size(12.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(3.dp))
+                                    Text(
+                                        text = formattedTime,
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            color = BakuIvory,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 10.sp
+                                        )
+                                    )
+                                }
+                            }
+                        }
+
+                        val diffColor = if (puzzle.stage.difficulty == StageDifficulty.EASY) BakuEmerald else BakuGoldLight
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = diffColor.copy(alpha = 0.16f),
+                            border = BorderStroke(1.dp, diffColor.copy(alpha = 0.7f))
+                        ) {
+                            Text(
+                                text = "$solvedCount/$totalQuestions",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    color = diffColor,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 11.sp
+                                ),
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                            )
+                        }
                     }
                 }
 
@@ -207,7 +269,41 @@ fun PuzzleGameScreen(
             }
         }
 
-        // Stacked Word Rows Board (NOT crossword) - vertically scrollable up and down
+        // Live Opponent Strip during Friend Race
+        if (puzzle.mode == PuzzleMode.RACE && activeRaceRoom != null) {
+            val isHost = activeRaceRoom.hostUid == currentUserId
+            val opponentName = if (isHost) (activeRaceRoom.guestName ?: "Rəqib") else activeRaceRoom.hostName
+            val opponentSolved = if (isHost) activeRaceRoom.guestSolved else activeRaceRoom.hostSolved
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = BakuNavyCard.copy(alpha = 0.9f),
+                border = BorderStroke(1.dp, BakuGoldSoft.copy(alpha = 0.5f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 560.dp)
+                    .padding(horizontal = 12.dp, vertical = 2.dp)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Rəqib: $opponentName",
+                        style = MaterialTheme.typography.labelSmall.copy(color = BakuMuted)
+                    )
+                    Text(
+                        text = "$opponentSolved / ${activeRaceRoom.questionCount} tapıldı",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = BakuGoldLight,
+                            fontWeight = FontWeight.Bold
+                        )
+                    )
+                }
+            }
+        }
+
+        // Stacked Word Rows Board (supports variable row lengths + vertical scroll)
         BoxWithConstraints(
             modifier = Modifier
                 .weight(1f)
@@ -216,13 +312,12 @@ fun PuzzleGameScreen(
                 .padding(horizontal = 12.dp, vertical = 4.dp),
             contentAlignment = Alignment.Center
         ) {
-            val colCount = puzzle.stage.letterCount.coerceAtLeast(5)
+            val maxColCount = (puzzle.rowInputs.maxOfOrNull { it.size } ?: puzzle.stage.letterCount).coerceAtLeast(5)
             val rowSpacing = 6.dp
             val cellSpacing = 4.dp
-            val rowNumberWidth = 24.dp
 
-            val maxTileByWidth = (maxWidth - rowNumberWidth - 20.dp - cellSpacing * (colCount - 1)) / colCount
-            val tileSize: Dp = minOf(maxTileByWidth, 44.dp).coerceAtLeast(32.dp)
+            val maxTileByWidth = (maxWidth - 20.dp - cellSpacing * (maxColCount - 1)) / maxColCount
+            val tileSize: Dp = minOf(maxTileByWidth, 46.dp).coerceAtLeast(32.dp)
 
             LazyColumn(
                 state = boardListState,
@@ -259,7 +354,7 @@ fun PuzzleGameScreen(
             }
         }
 
-        // Transient status feedback pill (bonus reveal or error)
+        // Transient status feedback pill
         AnimatedVisibility(
             visible = puzzle.bannerMessage != null,
             enter = fadeIn(tween(180)),
@@ -286,13 +381,54 @@ fun PuzzleGameScreen(
             }
         }
 
+        // Short Educational Word Insight Banner (shown after solving a word)
+        AnimatedVisibility(
+            visible = puzzle.lastSolvedWord != null && puzzle.lastSolvedWordInfo != null && !puzzle.isStageCompleted,
+            enter = fadeIn(tween(220)),
+            exit = fadeOut(tween(180))
+        ) {
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = BakuEmeraldSoft,
+                border = BorderStroke(1.dp, BakuEmerald.copy(alpha = 0.65f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 600.dp)
+                    .padding(horizontal = 12.dp, vertical = 2.dp)
+                    .testTag("word_info_banner")
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Info,
+                        contentDescription = null,
+                        tint = BakuEmerald,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "${puzzle.lastSolvedWord}: ${puzzle.lastSolvedWordInfo}",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = BakuIvory,
+                            fontSize = 11.sp,
+                            lineHeight = 14.sp
+                        ),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
+
         // Active Question Panel below board
         if (activeQuestion != null) {
             OrnateGoldCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 600.dp)
-                    .padding(horizontal = 12.dp, vertical = 4.dp)
+                    .padding(horizontal = 12.dp, vertical = 3.dp)
                     .testTag("active_question_panel"),
                 isHighlighted = true,
                 backgroundColor = BakuNavyElevated.copy(alpha = 0.94f)
@@ -300,7 +436,7 @@ fun PuzzleGameScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 9.dp)
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -308,7 +444,7 @@ fun PuzzleGameScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Sual ${puzzle.activeRowIndex + 1}",
+                            text = "Sual • ${activeQuestion.answer.length} hərf",
                             style = MaterialTheme.typography.labelLarge.copy(
                                 color = BakuGoldLight,
                                 fontSize = 12.sp,
@@ -343,58 +479,87 @@ fun PuzzleGameScreen(
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis
                     )
+
+                    if (!activeQuestion.helperHint.isNullOrBlank()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "Şərt: ${activeQuestion.helperHint}",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = SeasonalCyan,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
         }
 
-        // 3 Action Buttons: İpucu - 100 Jeton | Yenidən Cəhd - 50 Jeton | Dəstək - Reklama Bax
+        // 4 Helper Buttons: 1 Hərf (50), Hər Sətir (150), Süzgəc (200), Sözü Aç (300)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = 600.dp)
-                .padding(horizontal = 12.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                .padding(horizontal = 10.dp, vertical = 3.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            GameActionButton(
-                label = stringResource(R.string.btn_hint),
+            HelperCostButton(
+                label = stringResource(R.string.btn_helper_one_letter),
+                cost = 50,
                 icon = Icons.Rounded.Lightbulb,
                 accentColor = BakuGoldLight,
-                onClick = onHintClick,
-                testTag = "btn_hint",
+                onClick = onOneLetterHelper,
+                testTag = "btn_helper_one_letter",
                 modifier = Modifier.weight(1f)
             )
-            GameActionButton(
-                label = stringResource(R.string.btn_retry),
-                icon = Icons.Rounded.Refresh,
-                accentColor = BakuIvory,
-                onClick = onRetryClick,
-                testTag = "btn_retry",
-                modifier = Modifier.weight(1f)
-            )
-            GameActionButton(
-                label = stringResource(R.string.btn_support_ad),
-                icon = Icons.Rounded.PlayCircle,
+            HelperCostButton(
+                label = stringResource(R.string.btn_helper_all_rows),
+                cost = 150,
+                icon = Icons.Rounded.AutoAwesome,
                 accentColor = BakuEmerald,
-                onClick = onSupportAdClick,
-                testTag = "btn_support_ad",
+                onClick = onAllRowsHelper,
+                testTag = "btn_helper_all_rows",
+                modifier = Modifier.weight(1f)
+            )
+            HelperCostButton(
+                label = stringResource(R.string.btn_helper_filter_keys),
+                cost = 200,
+                icon = Icons.Rounded.FilterAlt,
+                accentColor = BakuGold,
+                onClick = onFilterKeyboardHelper,
+                testTag = "btn_helper_filter_keys",
+                modifier = Modifier.weight(1f)
+            )
+            HelperCostButton(
+                label = stringResource(R.string.btn_helper_reveal_word),
+                cost = 300,
+                icon = Icons.Rounded.Spellcheck,
+                accentColor = BakuIvory,
+                onClick = onRevealWordHelper,
+                testTag = "btn_helper_reveal_word",
                 modifier = Modifier.weight(1f)
             )
         }
 
-        // 32-Letter Azerbaijani Keyboard
+        // Enlarged 32-Letter Azerbaijani Keyboard
         AzerbaijaniKeyboard(
+            allowedLetters = allowedKeyboardLetters,
             onKeyPress = onKeyPress,
             onBackspace = onBackspace,
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = 600.dp)
-                .padding(horizontal = 6.dp, vertical = 4.dp)
+                .padding(horizontal = 4.dp, vertical = 4.dp)
         )
     }
 
     if (puzzle.isStageCompleted) {
         StageCompletedDialog(
             puzzle = puzzle,
+            activeRaceRoom = activeRaceRoom,
+            currentUserId = currentUserId,
             onNextStage = onNextStage,
             onBackToMap = onBack
         )
@@ -447,44 +612,11 @@ private fun WordBoardRow(
             .background(rowBg)
             .border(if (isActiveRow || isError) 1.5.dp else 1.dp, rowBorder, RoundedCornerShape(12.dp))
             .clickable(onClick = onRowClick)
-            .padding(horizontal = 6.dp, vertical = 3.dp)
+            .padding(horizontal = 6.dp, vertical = 4.dp)
             .testTag("board_row_$rowNumber"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(cellSpacing)
     ) {
-        // Row number indicator (1..7)
-        Box(
-            modifier = Modifier
-                .size(20.dp)
-                .clip(CircleShape)
-                .background(
-                    when {
-                        isSolved -> BakuEmerald
-                        isActiveRow -> BakuGold
-                        else -> BakuNavyCard
-                    }
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            if (isSolved) {
-                Icon(
-                    imageVector = Icons.Rounded.Check,
-                    contentDescription = "Tapıldı",
-                    tint = BakuNavyDeep,
-                    modifier = Modifier.size(13.dp)
-                )
-            } else {
-                Text(
-                    text = "$rowNumber",
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        color = if (isActiveRow) BakuNavyDeep else BakuMuted,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 11.sp
-                    )
-                )
-            }
-        }
-
         letters.forEachIndexed { colIdx, ch ->
             val isLocked = colIdx in lockedCols
             val isBonusNew = colIdx in bonusCols
@@ -540,11 +672,7 @@ private fun WordBoardRow(
                 Text(
                     text = ch,
                     style = MaterialTheme.typography.titleMedium.copy(
-                        color = when {
-                            isSolved -> BakuIvory
-                            isLocked -> BakuGoldLight
-                            else -> BakuIvory
-                        },
+                        color = if (isLocked && !isSolved) BakuGoldLight else BakuIvory,
                         fontSize = fontSizeSp,
                         fontWeight = FontWeight.Bold
                     ),
@@ -567,8 +695,9 @@ private fun WordBoardRow(
 }
 
 @Composable
-private fun GameActionButton(
+private fun HelperCostButton(
     label: String,
+    cost: Int,
     icon: ImageVector,
     accentColor: Color,
     onClick: () -> Unit,
@@ -577,7 +706,7 @@ private fun GameActionButton(
 ) {
     Surface(
         modifier = modifier
-            .height(48.dp)
+            .height(50.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
             .testTag(testTag),
@@ -585,86 +714,115 @@ private fun GameActionButton(
         color = BakuNavyCard.copy(alpha = 0.94f),
         border = BorderStroke(1.dp, accentColor.copy(alpha = 0.55f))
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
+                .padding(horizontal = 4.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = accentColor,
-                modifier = Modifier.size(16.dp)
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall.copy(
-                    color = BakuIvory,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 10.sp,
-                    lineHeight = 12.sp
-                ),
-                maxLines = 2,
-                textAlign = TextAlign.Center,
-                overflow = TextOverflow.Ellipsis
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = accentColor,
+                    modifier = Modifier.size(14.dp)
+                )
+                Spacer(modifier = Modifier.width(3.dp))
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = BakuIvory,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Spacer(modifier = Modifier.height(2.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.MonetizationOn,
+                    contentDescription = null,
+                    tint = BakuGoldLight,
+                    modifier = Modifier.size(12.dp)
+                )
+                Spacer(modifier = Modifier.width(2.dp))
+                Text(
+                    text = "$cost",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = BakuGoldLight,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp
+                    ),
+                    maxLines = 1
+                )
+            }
         }
     }
 }
 
 @Composable
 private fun AzerbaijaniKeyboard(
+    allowedLetters: Set<Char>?,
     onKeyPress: (String) -> Unit,
     onBackspace: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
-            .background(BakuNavyDeep.copy(alpha = 0.85f))
-            .border(1.dp, BakuGoldSoft.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
-            .padding(horizontal = 4.dp, vertical = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(5.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(BakuNavyDeep.copy(alpha = 0.88f))
+            .border(1.2.dp, BakuGoldSoft.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
+            .padding(horizontal = 4.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp)
     ) {
-        // Row 1: Q Ü E R T Y U İ O P Ö (11 keys)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(3.dp)
         ) {
             AzLocale.KEYBOARD_ROW_1.forEach { letter ->
+                val visible = allowedLetters == null || letter[0] in allowedLetters
                 KeyboardLetterKey(
                     letter = letter,
+                    isVisible = visible,
                     onClick = { onKeyPress(letter) },
                     modifier = Modifier.weight(1f)
                 )
             }
         }
 
-        // Row 2: A S D F G H J K L I Ə (11 keys)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(3.dp)
         ) {
             AzLocale.KEYBOARD_ROW_2.forEach { letter ->
+                val visible = allowedLetters == null || letter[0] in allowedLetters
                 KeyboardLetterKey(
                     letter = letter,
+                    isVisible = visible,
                     onClick = { onKeyPress(letter) },
                     modifier = Modifier.weight(1f)
                 )
             }
         }
 
-        // Row 3: Z X C V B N M Ç Ş Ğ + Backspace
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(3.dp)
         ) {
             AzLocale.KEYBOARD_ROW_3.forEach { letter ->
+                val visible = allowedLetters == null || letter[0] in allowedLetters
                 KeyboardLetterKey(
                     letter = letter,
+                    isVisible = visible,
                     onClick = { onKeyPress(letter) },
                     modifier = Modifier.weight(1f)
                 )
@@ -673,20 +831,20 @@ private fun AzerbaijaniKeyboard(
             Surface(
                 modifier = Modifier
                     .weight(1.45f)
-                    .height(44.dp)
-                    .clip(RoundedCornerShape(8.dp))
+                    .height(60.dp)
+                    .clip(RoundedCornerShape(10.dp))
                     .clickable(onClick = onBackspace)
                     .testTag("key_backspace"),
-                shape = RoundedCornerShape(8.dp),
-                color = BakuGold.copy(alpha = 0.24f),
-                border = BorderStroke(1.dp, BakuGold)
+                shape = RoundedCornerShape(10.dp),
+                color = BakuGold.copy(alpha = 0.30f),
+                border = BorderStroke(1.2.dp, BakuGoldLight)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.Backspace,
                         contentDescription = stringResource(R.string.cd_backspace),
-                        tint = BakuGoldLight,
-                        modifier = Modifier.size(18.dp)
+                        tint = BakuKeyText,
+                        modifier = Modifier.size(24.dp)
                     )
                 }
             }
@@ -697,27 +855,41 @@ private fun AzerbaijaniKeyboard(
 @Composable
 private fun KeyboardLetterKey(
     letter: String,
+    isVisible: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (!isVisible) {
+        Spacer(
+            modifier = modifier
+                .height(60.dp)
+                .testTag("key_hidden_$letter")
+        )
+        return
+    }
+
     Surface(
         modifier = modifier
-            .height(44.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .height(60.dp)
+            .clip(RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
             .testTag("key_$letter"),
-        shape = RoundedCornerShape(8.dp),
-        color = BakuNavyElevated,
-        border = BorderStroke(1.dp, BakuGoldSoft.copy(alpha = 0.45f)),
-        shadowElevation = 2.dp
+        shape = RoundedCornerShape(10.dp),
+        color = BakuNavyKeyBright.copy(alpha = 0.92f),
+        border = BorderStroke(1.2.dp, BakuGoldLight.copy(alpha = 0.72f)),
+        shadowElevation = 3.dp
     ) {
         Box(contentAlignment = Alignment.Center) {
             Text(
                 text = letter,
                 style = MaterialTheme.typography.titleMedium.copy(
-                    color = BakuIvory,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold
+                    color = BakuKeyText,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    shadow = androidx.compose.ui.graphics.Shadow(
+                        color = BakuGoldLight.copy(alpha = 0.45f),
+                        blurRadius = 6f
+                    )
                 ),
                 maxLines = 1
             )
@@ -728,9 +900,14 @@ private fun KeyboardLetterKey(
 @Composable
 private fun StageCompletedDialog(
     puzzle: ActivePuzzleState,
+    activeRaceRoom: RaceRoomDoc?,
+    currentUserId: String,
     onNextStage: () -> Unit,
     onBackToMap: () -> Unit
 ) {
+    val isRaceWinner = puzzle.mode == PuzzleMode.RACE &&
+        activeRaceRoom?.winnerUid == currentUserId
+
     Dialog(onDismissRequest = {}) {
         Surface(
             shape = RoundedCornerShape(24.dp),
@@ -748,9 +925,7 @@ private fun StageCompletedDialog(
                     modifier = Modifier
                         .size(64.dp)
                         .clip(CircleShape)
-                        .background(
-                            Brush.linearGradient(listOf(BakuGoldLight, BakuGold))
-                        ),
+                        .background(Brush.linearGradient(listOf(BakuGoldLight, BakuGold))),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -764,25 +939,49 @@ private fun StageCompletedDialog(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = if (puzzle.justUnlockedBook != null) "Bölüm Tamamlandı!" else "Etap Tamamlandı!",
+                    text = when {
+                        puzzle.mode == PuzzleMode.RACE && isRaceWinner -> "Yarışın Qalibi Oldunuz!"
+                        puzzle.mode == PuzzleMode.RACE -> "Yarış Tamamlandı!"
+                        puzzle.justUnlockedBook != null -> "Bölüm Tamamlandı!"
+                        else -> "Etap Tamamlandı!"
+                    },
                     style = MaterialTheme.typography.headlineMedium.copy(
                         color = BakuGoldLight,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 21.sp
+                        fontSize = 20.sp
                     ),
                     textAlign = TextAlign.Center
                 )
 
                 Spacer(modifier = Modifier.height(6.dp))
 
+                val bonusLabel = if (puzzle.speedBonusCoins > 0) " (Sürət bonusu +${puzzle.speedBonusCoins})" else ""
                 Text(
-                    text = "${puzzle.chapterTitle} • +${puzzle.coinsEarnedOnWin} Jeton qazandınız",
+                    text = "${puzzle.chapterTitle} • +${puzzle.coinsEarnedOnWin} Jeton$bonusLabel",
                     style = MaterialTheme.typography.bodyMedium.copy(color = BakuIvory),
                     textAlign = TextAlign.Center
                 )
 
+                if (puzzle.lastSolvedWord != null && puzzle.lastSolvedWordInfo != null) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = BakuEmeraldSoft,
+                        border = BorderStroke(1.dp, BakuEmerald.copy(alpha = 0.6f))
+                    ) {
+                        Text(
+                            text = "${puzzle.lastSolvedWord}: ${puzzle.lastSolvedWordInfo}",
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = BakuIvory,
+                                fontSize = 12.sp
+                            ),
+                            modifier = Modifier.padding(10.dp)
+                        )
+                    }
+                }
+
                 if (puzzle.justUnlockedBook != null) {
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
                     Surface(
                         shape = RoundedCornerShape(14.dp),
                         color = BakuGold.copy(alpha = 0.16f),
@@ -803,7 +1002,7 @@ private fun StageCompletedDialog(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "Yeni Artefakt Kitabı Açıldı!",
+                                    text = "Tam Artefakt Kitabı Açıldı!",
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         color = BakuGoldLight,
                                         fontWeight = FontWeight.Bold
@@ -821,27 +1020,28 @@ private fun StageCompletedDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
-                Button(
-                    onClick = onNextStage,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = BakuGold,
-                        contentColor = BakuNavyDeep
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                    contentPadding = PaddingValues(vertical = 12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("next_stage_button")
-                ) {
-                    Text(
-                        text = if (puzzle.stage.stageId < 5) "Növbəti Etap" else "Növbəti Bölüm",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
-                    )
+                if (puzzle.mode == PuzzleMode.CHAPTER) {
+                    Button(
+                        onClick = onNextStage,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = BakuGold,
+                            contentColor = BakuNavyDeep
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        contentPadding = PaddingValues(vertical = 12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("next_stage_button")
+                    ) {
+                        Text(
+                            text = if (puzzle.stage.stageId < 5) "Növbəti Etap" else "Növbəti Bölüm",
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
                 }
-
-                Spacer(modifier = Modifier.height(8.dp))
 
                 OutlinedButton(
                     onClick = onBackToMap,
@@ -849,7 +1049,7 @@ private fun StageCompletedDialog(
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(text = "Xəritəyə Qayıt", color = BakuIvory)
+                    Text(text = "Geri Qayıt", color = BakuIvory)
                 }
             }
         }

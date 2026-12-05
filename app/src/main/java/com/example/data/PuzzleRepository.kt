@@ -1,9 +1,8 @@
 package com.example.data
 
-import android.content.Context
 import org.json.JSONObject
 
-class PuzzleRepository(private val context: Context) {
+class PuzzleRepository(private val context: android.content.Context) {
 
     private var cachedPackChapters: List<ChapterData>? = null
     private var cachedAllMetas: List<ChapterMeta>? = null
@@ -48,13 +47,14 @@ class PuzzleRepository(private val context: Context) {
                 val questions = ArrayList<QuestionItem>(qArray.length())
                 for (qIdx in 0 until qArray.length()) {
                     val qObj = qArray.getJSONObject(qIdx)
+                    val baseItem = QuestionItem(
+                        id = qObj.getInt("id"),
+                        type = QuestionType.fromRaw(qObj.getString("type")),
+                        question = qObj.getString("question"),
+                        answer = AzLocale.upper(qObj.getString("answer").trim())
+                    )
                     questions.add(
-                        QuestionItem(
-                            id = qObj.getInt("id"),
-                            type = QuestionType.fromRaw(qObj.getString("type")),
-                            question = qObj.getString("question"),
-                            answer = AzLocale.upper(qObj.getString("answer").trim())
-                        )
+                        baseItem.copy(wordInfo = WordInsightsBank.getWordInfo(baseItem))
                     )
                 }
                 stages.add(
@@ -87,10 +87,6 @@ class PuzzleRepository(private val context: Context) {
             ?: getAllChapterMetas().first()
     }
 
-    /**
-     * Loads only the single active stage on demand to keep memory and rendering fast
-     * even on low-end Android devices.
-     */
     fun getStage(chapterId: Int, stageId: Int): StageData {
         val pack = loadPackChapters()
         val inPack = pack.firstOrNull { it.meta.chapterId == chapterId }
@@ -98,6 +94,51 @@ class PuzzleRepository(private val context: Context) {
             return inPack.stages.firstOrNull { it.stageId == stageId } ?: inPack.stages.first()
         }
         return ExtendedQuestionBank.buildStage(chapterId, stageId)
+    }
+
+    /**
+     * Builds a deterministic 5-question stage shared by both participants in a Friend Race room.
+     */
+    fun buildRaceStage(stageSeed: Int): StageData {
+        val pack = loadPackChapters()
+        val pool = ArrayList<QuestionItem>()
+        pack.forEach { ch ->
+            ch.stages.forEach { st ->
+                pool.addAll(st.questions)
+            }
+        }
+        pool.addAll(WordInsightsBank.SYNONYM_AND_ANTONYM_POOL)
+        pool.addAll(WordInsightsBank.DIALECT_AND_REGIONAL_POOL)
+
+        val valid = pool.filter { AzLocale.isValidAnswer(it.answer, it.answer.length) && it.answer.length in 5..7 }
+        val chosen = ArrayList<QuestionItem>(5)
+        val seen = HashSet<String>()
+        val start = kotlin.math.abs(stageSeed) % valid.size
+        var idx = start
+        var guard = 0
+        while (chosen.size < 5 && guard < valid.size * 2) {
+            val item = valid[idx % valid.size]
+            val ans = AzLocale.upper(item.answer)
+            if (seen.add(ans)) {
+                chosen.add(
+                    item.copy(
+                        id = chosen.size + 1,
+                        answer = ans,
+                        helperHint = "${ans.length} hərf • İlk hərf '${ans.first()}'",
+                        wordInfo = WordInsightsBank.getWordInfo(item)
+                    )
+                )
+            }
+            idx += 7
+            guard++
+        }
+        return StageData(
+            stageId = 1,
+            letterCount = chosen.maxOfOrNull { it.answer.length } ?: 6,
+            difficulty = StageDifficulty.EASY,
+            questions = chosen,
+            isMixedLength = true
+        )
     }
 
     companion object {

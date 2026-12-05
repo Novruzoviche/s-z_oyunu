@@ -4,11 +4,15 @@
     <string name="nav_library">Kitabxana</string>
     <string name="nav_store">Mağaza</string>
     <string name="nav_profile">Profil</string>
-    <string name="btn_hint">İpucu - 100 Jeton</string>
-    <string name="btn_retry">Yenidən Cəhd - 50 Jeton</string>
-    <string name="btn_support_ad">Dəstək - Reklama Bax</string>
+    <string name="nav_social">Sosial</string>
+    <string name="btn_helper_one_letter">1 Hərf</string>
+    <string name="btn_helper_all_rows">Hər Sətir</string>
+    <string name="btn_helper_filter_keys">Süzgəc</string>
+    <string name="btn_helper_reveal_word">Sözü Aç</string>
     <string name="cd_settings">Ayarlar</string>
     <string name="cd_back">Geri</string>
     <string name="cd_backspace">Sil</string>
     <string name="cd_coins">Jeton</string>
+    <string name="cd_streak">Seriya</string>
+    <string name="cd_share">Paylaş</string>
 </resources>

@@ -24,6 +24,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.MonetizationOn
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Settings
@@ -57,50 +59,51 @@ import com.example.ui.theme.BakuGoldLight
 import com.example.ui.theme.BakuGoldSoft
 import com.example.ui.theme.BakuIvory
 import com.example.ui.theme.BakuMuted
-import com.example.ui.theme.BakuNavy
 import com.example.ui.theme.BakuNavyCard
 import com.example.ui.theme.BakuNavyDeep
 import com.example.ui.theme.BakuNavySurface
+import com.example.ui.theme.BakuSeaBottom
+import com.example.ui.theme.BakuSeaTop
+import com.example.ui.theme.BakuSkyGlow
+import com.example.ui.theme.BakuSkyHorizon
+import com.example.ui.theme.BakuSkyMid
+import com.example.ui.theme.BakuSkyTop
+import com.example.ui.theme.BakuSkyline
+import com.example.ui.theme.BakuStarGlow
+import com.example.ui.theme.StreakFlame
 import com.example.viewmodel.MainTab
 
-/**
- * Renders the atmospheric evening Baku skyline: starry night sky, crescent moon,
- * Flame Towers (Alov Qüllələri) glowing silhouettes, and Caspian Sea reflections.
- */
 @Composable
 fun BakuNightBackdrop(modifier: Modifier = Modifier) {
     Canvas(modifier = modifier.fillMaxSize()) {
         val w = size.width
         val h = size.height
 
-        // Deep Baku evening sky gradient
         drawRect(
             brush = Brush.verticalGradient(
                 colors = listOf(
-                    BakuNavyDeep,
-                    BakuNavy,
-                    Color(0xFF0E203B),
-                    Color(0xFF091526)
+                    BakuSkyTop,
+                    BakuSkyMid,
+                    BakuSkyHorizon,
+                    BakuSkyGlow
                 )
             )
         )
 
-        // Subtle warm nocturnal glow behind the Flame Towers
         drawCircle(
             brush = Brush.radialGradient(
                 colors = listOf(
-                    Color(0x28D4AF37),
-                    Color(0x14FF9248),
+                    BakuGoldLight.copy(alpha = 0.28f),
+                    BakuAmberFlame.copy(alpha = 0.16f),
                     Color.Transparent
                 ),
                 center = Offset(w * 0.78f, h * 0.62f),
-                radius = w * 0.45f
+                radius = w * 0.48f
             ),
             center = Offset(w * 0.78f, h * 0.62f),
-            radius = w * 0.45f
+            radius = w * 0.48f
         )
 
-        // Stars
         val stars = listOf(
             Offset(0.12f, 0.09f) to 1.8f,
             Offset(0.28f, 0.14f) to 1.3f,
@@ -115,46 +118,40 @@ fun BakuNightBackdrop(modifier: Modifier = Modifier) {
         )
         stars.forEach { (norm, r) ->
             drawCircle(
-                color = Color(0x66F3D573),
+                color = BakuStarGlow,
                 radius = r.dp.toPx(),
                 center = Offset(w * norm.x, h * norm.y)
             )
         }
 
-        // Caspian Sea water band at bottom
         val seaTop = h * 0.78f
         drawRect(
             brush = Brush.verticalGradient(
-                colors = listOf(
-                    Color(0xFF0B1C34),
-                    Color(0xFF071120)
-                ),
+                colors = listOf(BakuSeaTop, BakuSeaBottom),
                 startY = seaTop,
                 endY = h
             ),
             topLeft = Offset(0f, seaTop)
         )
 
-        // Sea shimmer lines
         for (i in 0..5) {
             val yLine = seaTop + (h - seaTop) * (0.14f + i * 0.14f)
             val lineStart = w * (0.55f - i * 0.05f)
             val lineEnd = w * (0.92f - i * 0.02f)
             drawLine(
-                color = Color(0x28D4AF37),
+                color = BakuGoldLight.copy(alpha = 0.24f),
                 start = Offset(lineStart, yLine),
                 end = Offset(lineEnd, yLine),
                 strokeWidth = 1.5.dp.toPx()
             )
         }
 
-        // Baku shoreline silhouette & Maiden Tower / Old City low skyline on left
         val skylinePath = Path().apply {
             moveTo(0f, seaTop)
             lineTo(0f, seaTop - h * 0.04f)
             lineTo(w * 0.08f, seaTop - h * 0.04f)
             lineTo(w * 0.08f, seaTop - h * 0.075f)
-            lineTo(w * 0.15f, seaTop - h * 0.075f) // Maiden Tower cylindrical profile
+            lineTo(w * 0.15f, seaTop - h * 0.075f)
             lineTo(w * 0.15f, seaTop - h * 0.035f)
             lineTo(w * 0.32f, seaTop - h * 0.035f)
             lineTo(w * 0.35f, seaTop - h * 0.055f)
@@ -164,9 +161,8 @@ fun BakuNightBackdrop(modifier: Modifier = Modifier) {
             lineTo(w, seaTop)
             close()
         }
-        drawPath(path = skylinePath, color = Color(0xFF060E1B))
+        drawPath(path = skylinePath, color = BakuSkyline)
 
-        // Flame Towers (3 iconic curved flame silhouettes on the right)
         fun drawFlameTower(baseX: Float, baseWidth: Float, height: Float, leanRight: Float, glowAlpha: Float) {
             val towerPath = Path().apply {
                 moveTo(baseX - baseWidth * 0.5f, seaTop - h * 0.02f)
@@ -188,9 +184,9 @@ fun BakuNightBackdrop(modifier: Modifier = Modifier) {
                 path = towerPath,
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        Color(0x55FF9248).copy(alpha = glowAlpha),
-                        Color(0x33D4AF37),
-                        Color(0xFF071120)
+                        BakuAmberFlame.copy(alpha = glowAlpha),
+                        BakuGold.copy(alpha = 0.32f),
+                        BakuSkyline
                     ),
                     startY = seaTop - height,
                     endY = seaTop
@@ -198,7 +194,7 @@ fun BakuNightBackdrop(modifier: Modifier = Modifier) {
             )
             drawPath(
                 path = towerPath,
-                color = BakuGold.copy(alpha = 0.28f),
+                color = BakuGoldLight.copy(alpha = 0.36f),
                 style = Stroke(width = 1.dp.toPx())
             )
         }
@@ -207,7 +203,6 @@ fun BakuNightBackdrop(modifier: Modifier = Modifier) {
         drawFlameTower(w * 0.78f, w * 0.09f, h * 0.195f, w * 0.008f, 0.46f)
         drawFlameTower(w * 0.875f, w * 0.072f, h * 0.135f, w * 0.014f, 0.34f)
 
-        // Delicate horizon line
         drawLine(
             color = BakuGold.copy(alpha = 0.25f),
             start = Offset(0f, seaTop),
@@ -217,9 +212,6 @@ fun BakuNightBackdrop(modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * Ornate Azerbaijani / Eastern gold-framed container.
- */
 @Composable
 fun OrnateGoldCard(
     modifier: Modifier = Modifier,
@@ -238,14 +230,17 @@ fun OrnateGoldCard(
         shadowElevation = if (isHighlighted) 8.dp else 2.dp
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-            // Subtle eastern corner diamond accents
             Canvas(modifier = Modifier.matchParentSize()) {
                 val corner = 8.dp.toPx()
                 val strokeColor = BakuGold.copy(alpha = if (isHighlighted) 0.55f else 0.25f)
                 val s = 1.dp.toPx()
-                // Top-left & bottom-right tiny geometric flourishes
                 drawLine(strokeColor, Offset(corner, 4.dp.toPx()), Offset(corner + 12.dp.toPx(), 4.dp.toPx()), s)
-                drawLine(strokeColor, Offset(size.width - corner - 12.dp.toPx(), size.height - 4.dp.toPx()), Offset(size.width - corner, size.height - 4.dp.toPx()), s)
+                drawLine(
+                    strokeColor,
+                    Offset(size.width - corner - 12.dp.toPx(), size.height - 4.dp.toPx()),
+                    Offset(size.width - corner, size.height - 4.dp.toPx()),
+                    s
+                )
             }
             content()
         }
@@ -255,6 +250,7 @@ fun OrnateGoldCard(
 @Composable
 fun TopResourceBar(
     coins: Int,
+    currentStreak: Int,
     onSettingsClick: () -> Unit,
     onCoinsClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -267,31 +263,39 @@ fun TopResourceBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        // Coins pill
-        ResourcePill(
-            icon = Icons.Rounded.MonetizationOn,
-            iconTint = BakuGoldLight,
-            value = coins.toString(),
-            contentDesc = stringResource(R.string.cd_coins),
-            onClick = onCoinsClick,
-            modifier = Modifier.testTag("coins_pill")
-        )
-
-        // Brand Logo Title
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = "Söz Dünyası",
-                style = MaterialTheme.typography.titleMedium.copy(
-                    color = BakuGoldLight,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.4.sp
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            ResourcePill(
+                icon = Icons.Rounded.MonetizationOn,
+                iconTint = BakuGoldLight,
+                value = coins.toString(),
+                contentDesc = stringResource(R.string.cd_coins),
+                onClick = onCoinsClick,
+                modifier = Modifier.testTag("coins_pill")
+            )
+            ResourcePill(
+                icon = Icons.Rounded.LocalFireDepartment,
+                iconTint = StreakFlame,
+                value = "$currentStreak",
+                contentDesc = stringResource(R.string.cd_streak),
+                onClick = null,
+                modifier = Modifier.testTag("streak_pill")
             )
         }
 
-        // Settings Icon
+        Text(
+            text = "Söz Dünyası",
+            style = MaterialTheme.typography.titleMedium.copy(
+                color = BakuGoldLight,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.4.sp
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+
         IconButton(
             onClick = onSettingsClick,
             modifier = Modifier
@@ -331,21 +335,21 @@ private fun ResourcePill(
             .background(BakuNavySurface.copy(alpha = 0.9f))
             .border(1.dp, BakuGoldSoft.copy(alpha = 0.55f), RoundedCornerShape(50))
             .then(clickableMod)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .padding(horizontal = 9.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             imageVector = icon,
             contentDescription = contentDesc,
             tint = iconTint,
-            modifier = Modifier.size(18.dp)
+            modifier = Modifier.size(16.dp)
         )
-        Spacer(modifier = Modifier.width(5.dp))
+        Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = value,
             style = MaterialTheme.typography.labelLarge.copy(
                 color = BakuIvory,
-                fontSize = 13.sp
+                fontSize = 12.sp
             ),
             maxLines = 1
         )
@@ -368,7 +372,7 @@ fun SozBottomNavBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 6.dp, vertical = 6.dp),
+                .padding(horizontal = 4.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -386,6 +390,14 @@ fun SozBottomNavBar(
                 selected = currentTab == MainTab.KITABXANA,
                 testTag = "tab_kitabxana",
                 onClick = { onSelectTab(MainTab.KITABXANA) },
+                modifier = Modifier.weight(1f)
+            )
+            NavTabItem(
+                label = stringResource(R.string.nav_social),
+                icon = Icons.Rounded.Groups,
+                selected = currentTab == MainTab.SOSIAL,
+                testTag = "tab_sosial",
+                onClick = { onSelectTab(MainTab.SOSIAL) },
                 modifier = Modifier.weight(1f)
             )
             NavTabItem(
@@ -426,7 +438,7 @@ private fun NavTabItem(
             .clip(RoundedCornerShape(14.dp))
             .background(bgColor)
             .clickable(onClick = onClick)
-            .padding(vertical = 6.dp, horizontal = 4.dp)
+            .padding(vertical = 6.dp, horizontal = 2.dp)
             .testTag(testTag),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -435,13 +447,14 @@ private fun NavTabItem(
             imageVector = icon,
             contentDescription = label,
             tint = contentColor,
-            modifier = Modifier.size(22.dp)
+            modifier = Modifier.size(21.dp)
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall.copy(
                 color = contentColor,
+                fontSize = 10.sp,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
             ),
             maxLines = 1,

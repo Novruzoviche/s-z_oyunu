@@ -294,23 +294,19 @@ object ExtendedQuestionBank {
 
     fun getAllExtendedMetas(): List<ChapterMeta> = chapterThemes
 
-    fun buildStage(chapterId: Int, stageId: Int): StageData {
-        val (letterCount, difficulty) = when (stageId) {
-            1 -> 5 to StageDifficulty.EASY
-            2 -> 7 to StageDifficulty.HARD
-            3 -> 6 to StageDifficulty.EASY
-            4 -> 5 to StageDifficulty.HARD
-            else -> 7 to StageDifficulty.EASY
+    fun buildRawTemplatesAsItems(chapterId: Int, stageId: Int): List<QuestionItem> {
+        val letterCount = when (stageId) {
+            1 -> 5
+            2 -> 7
+            3 -> 6
+            4 -> 5
+            else -> 7
         }
-
         val pool = when (letterCount) {
             5 -> fiveLetterPool
             6 -> sixLetterPool
             else -> sevenLetterPool
         }
-
-        // Deterministic stride per (chapterId, stageId) so every stage gets 7 distinct words
-        // and consecutive chapters feel fresh and varied.
         val count = 7
         val seed = (chapterId * 13 + stageId * 7) % pool.size
         val step = if (chapterId % 2 == 0) 3 else 5
@@ -325,8 +321,7 @@ object ExtendedQuestionBank {
             cursor += step
             safety++
         }
-
-        val questions = picked.mapIndexed { idx, template ->
+        return picked.mapIndexed { idx, template ->
             QuestionItem(
                 id = idx + 1,
                 type = template.type,
@@ -334,12 +329,122 @@ object ExtendedQuestionBank {
                 answer = AzLocale.upper(template.answer)
             )
         }
+    }
+
+    fun buildStage(chapterId: Int, stageId: Int): StageData {
+        // Every even chapter's Stage 5 mixes 5..7 letter lengths + Azerbaijani specialties & helperHints
+        if (stageId == 5 && chapterId % 2 == 0) {
+            return buildMixedSpecialtyStage(chapterId, stageId)
+        }
+
+        val (letterCount, difficulty) = when (stageId) {
+            1 -> 5 to StageDifficulty.EASY
+            2 -> 7 to StageDifficulty.HARD
+            3 -> 6 to StageDifficulty.EASY
+            4 -> 5 to StageDifficulty.HARD
+            else -> 7 to StageDifficulty.EASY
+        }
+
+        val baseItems = buildRawTemplatesAsItems(chapterId, stageId)
+        // Rotate 1 specialty question (Synonym/Antonym/PoemComplete/Dialect) matching letterCount
+        val specialtyMatch = (WordInsightsBank.SYNONYM_AND_ANTONYM_POOL +
+            WordInsightsBank.PUBLIC_DOMAIN_POEM_COMPLETIONS +
+            WordInsightsBank.DIALECT_AND_REGIONAL_POOL)
+            .filter { AzLocale.isValidAnswer(it.answer, letterCount) }
+        val existingAnswers = baseItems.map { AzLocale.upper(it.answer) }.toMutableSet()
+        val chosenSpec = specialtyMatch.indices
+            .map { specialtyMatch[(chapterId * 3 + stageId + it) % specialtyMatch.size] }
+            .firstOrNull { AzLocale.upper(it.answer) !in existingAnswers }
+
+        val merged = if (chosenSpec != null && baseItems.isNotEmpty()) {
+            baseItems.dropLast(1) + chosenSpec.copy(id = baseItems.size)
+        } else {
+            baseItems
+        }
+
+        val enriched = merged.mapIndexed { idx, item ->
+            val ans = AzLocale.upper(item.answer)
+            val hint = item.helperHint ?: if (difficulty == StageDifficulty.HARD && idx % 2 == 0) {
+                buildHelperCondition(ans)
+            } else null
+            item.copy(
+                answer = ans,
+                helperHint = hint,
+                wordInfo = WordInsightsBank.getWordInfo(item)
+            )
+        }
 
         return StageData(
             stageId = stageId,
             letterCount = letterCount,
             difficulty = difficulty,
-            questions = questions
+            questions = enriched,
+            isMixedLength = false
         )
+    }
+
+    private fun buildMixedSpecialtyStage(chapterId: Int, stageId: Int): StageData {
+        val specialtyPool = (WordInsightsBank.SYNONYM_AND_ANTONYM_POOL +
+            WordInsightsBank.PUBLIC_DOMAIN_POEM_COMPLETIONS +
+            WordInsightsBank.DIALECT_AND_REGIONAL_POOL)
+            .filter { AzLocale.isValidAnswer(it.answer, it.answer.length) && it.answer.length in 5..7 }
+
+        val picked = ArrayList<QuestionItem>(7)
+        val seen = HashSet<String>()
+        val start = (chapterId * 5) % specialtyPool.size
+        for (i in specialtyPool.indices) {
+            val candidate = specialtyPool[(start + i) % specialtyPool.size]
+            val ans = AzLocale.upper(candidate.answer)
+            if (seen.add(ans)) {
+                picked.add(
+                    candidate.copy(
+                        id = picked.size + 1,
+                        answer = ans,
+                        helperHint = candidate.helperHint ?: buildHelperCondition(ans),
+                        wordInfo = WordInsightsBank.getWordInfo(candidate)
+                    )
+                )
+            }
+            if (picked.size >= 5) break
+        }
+        // Top up to 7 with 5/6/7-letter classics for length diversity
+        val extraPool = (fiveLetterPool + sixLetterPool + sevenLetterPool)
+        val exStart = (chapterId * 11) % extraPool.size
+        for (i in extraPool.indices) {
+            if (picked.size >= 7) break
+            val tpl = extraPool[(exStart + i * 3) % extraPool.size]
+            val ans = AzLocale.upper(tpl.answer)
+            if (ans.length in 5..7 && AzLocale.isValidAnswer(ans, ans.length) && seen.add(ans)) {
+                val item = QuestionItem(
+                    id = picked.size + 1,
+                    type = tpl.type,
+                    question = tpl.question,
+                    answer = ans
+                )
+                picked.add(
+                    item.copy(
+                        helperHint = buildHelperCondition(ans),
+                        wordInfo = WordInsightsBank.getWordInfo(item)
+                    )
+                )
+            }
+        }
+
+        return StageData(
+            stageId = stageId,
+            letterCount = picked.maxOfOrNull { it.answer.length } ?: 7,
+            difficulty = StageDifficulty.EASY,
+            questions = picked,
+            isMixedLength = true
+        )
+    }
+
+    private fun buildHelperCondition(answer: String): String {
+        val special = answer.firstOrNull { it in WordInsightsBank.SPECIAL_LETTERS }
+        return if (special != null) {
+            "${answer.length} hərf • Bu cavabda '$special' hərfi var"
+        } else {
+            "${answer.length} hərf • Söz '${answer.first()}' hərfi ilə başlayır"
+        }
     }
 }

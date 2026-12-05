@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -41,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -48,6 +50,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.ChapterMeta
 import com.example.data.PlayerProgress
+import com.example.data.PuzzleRepository
+import com.example.ui.theme.BakuEmerald
 import com.example.ui.theme.BakuGold
 import com.example.ui.theme.BakuGoldLight
 import com.example.ui.theme.BakuGoldSoft
@@ -95,7 +99,7 @@ fun LibraryScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                 Icon(
                     imageVector = Icons.Rounded.AutoStories,
                     contentDescription = null,
@@ -112,7 +116,7 @@ fun LibraryScreen(
                         )
                     )
                     Text(
-                        text = "Bölümləri tamamlayaraq tarixi kitabları açın",
+                        text = "Hər etap kitabın yeni bir parçasını açır",
                         style = MaterialTheme.typography.labelSmall.copy(color = BakuMuted)
                     )
                 }
@@ -149,10 +153,12 @@ fun LibraryScreen(
                 items = chapters,
                 key = { it.chapterId }
             ) { meta ->
-                val isUnlocked = meta.chapterId in progress.unlockedBooks
+                val stagesDone = progress.completedStageCount(meta.chapterId)
+                val isFullyUnlocked = meta.chapterId in progress.unlockedBooks || stagesDone >= PuzzleRepository.STAGES_PER_CHAPTER
                 ArtifactBookShelfCard(
                     meta = meta,
-                    isUnlocked = isUnlocked,
+                    stagesDone = stagesDone,
+                    isFullyUnlocked = isFullyUnlocked,
                     glowAlpha = glowAlpha,
                     onClick = { onBookClick(meta) }
                 )
@@ -164,16 +170,18 @@ fun LibraryScreen(
 @Composable
 private fun ArtifactBookShelfCard(
     meta: ChapterMeta,
-    isUnlocked: Boolean,
+    stagesDone: Int,
+    isFullyUnlocked: Boolean,
     glowAlpha: Float,
     onClick: () -> Unit
 ) {
-    val borderColor = if (isUnlocked) {
-        BakuGoldLight.copy(alpha = glowAlpha)
-    } else {
-        BakuGoldSoft.copy(alpha = 0.25f)
+    val hasPartial = stagesDone > 0
+    val borderColor = when {
+        isFullyUnlocked -> BakuGoldLight.copy(alpha = glowAlpha)
+        hasPartial -> BakuEmerald.copy(alpha = 0.7f)
+        else -> BakuGoldSoft.copy(alpha = 0.25f)
     }
-    val cardBrush = if (isUnlocked) {
+    val cardBrush = if (isFullyUnlocked || hasPartial) {
         Brush.verticalGradient(
             listOf(
                 BakuNavyElevated.copy(alpha = 0.96f),
@@ -192,10 +200,10 @@ private fun ArtifactBookShelfCard(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(152.dp)
+            .height(162.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(cardBrush)
-            .border(if (isUnlocked) 1.5.dp else 1.dp, borderColor, RoundedCornerShape(16.dp))
+            .border(if (isFullyUnlocked) 1.5.dp else 1.dp, borderColor, RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(12.dp)
             .testTag("book_card_${meta.chapterId}")
@@ -210,27 +218,27 @@ private fun ArtifactBookShelfCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Bölüm ${meta.chapterId}",
+                    text = "Bölüm ${meta.chapterId} • $stagesDone/5",
                     style = MaterialTheme.typography.labelSmall.copy(
-                        color = if (isUnlocked) BakuGoldLight else BakuMuted.copy(alpha = 0.65f),
+                        color = if (isFullyUnlocked || hasPartial) BakuGoldLight else BakuMuted.copy(alpha = 0.65f),
                         fontWeight = FontWeight.Bold
                     )
                 )
 
                 Box(
                     modifier = Modifier
-                        .size(30.dp)
+                        .size(28.dp)
                         .clip(CircleShape)
                         .background(
-                            if (isUnlocked) BakuGold.copy(alpha = 0.2f) else BakuNavyCard.copy(alpha = 0.6f)
+                            if (isFullyUnlocked || hasPartial) BakuGold.copy(alpha = 0.2f) else BakuNavyCard.copy(alpha = 0.6f)
                         ),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = if (isUnlocked) Icons.Rounded.MenuBook else Icons.Rounded.Lock,
-                        contentDescription = if (isUnlocked) "Açıq kitab" else "Bağlı kitab",
-                        tint = if (isUnlocked) BakuGoldLight else BakuMuted.copy(alpha = 0.6f),
-                        modifier = Modifier.size(17.dp)
+                        imageVector = if (isFullyUnlocked || hasPartial) Icons.Rounded.MenuBook else Icons.Rounded.Lock,
+                        contentDescription = if (isFullyUnlocked) "Tam açıq kitab" else "Hissəvi və ya bağlı kitab",
+                        tint = if (isFullyUnlocked) BakuGoldLight else if (hasPartial) BakuEmerald else BakuMuted.copy(alpha = 0.6f),
+                        modifier = Modifier.size(16.dp)
                     )
                 }
             }
@@ -239,7 +247,7 @@ private fun ArtifactBookShelfCard(
                 Text(
                     text = meta.artifactBook.title,
                     style = MaterialTheme.typography.titleMedium.copy(
-                        color = if (isUnlocked) BakuIvory else BakuMuted,
+                        color = if (isFullyUnlocked || hasPartial) BakuIvory else BakuMuted,
                         fontSize = 14.sp,
                         lineHeight = 18.sp,
                         fontWeight = FontWeight.Bold
@@ -249,13 +257,29 @@ private fun ArtifactBookShelfCard(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = if (isUnlocked) meta.artifactBook.subtitle else "Bölüm ${meta.chapterId} tamamlandıqda açılır",
+                    text = when {
+                        isFullyUnlocked -> meta.artifactBook.subtitle
+                        hasPartial -> "${stagesDone}/5 hissə açılıb"
+                        else -> "Etapları bitirdikcə açılır"
+                    },
                     style = MaterialTheme.typography.labelSmall.copy(
-                        color = if (isUnlocked) BakuGoldLight.copy(alpha = 0.85f) else BakuMuted.copy(alpha = 0.6f),
+                        color = if (isFullyUnlocked) BakuGoldLight.copy(alpha = 0.85f)
+                        else if (hasPartial) BakuEmerald else BakuMuted.copy(alpha = 0.6f),
                         fontSize = 11.sp
                     ),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                LinearProgressIndicator(
+                    progress = { (stagesDone.toFloat() / PuzzleRepository.STAGES_PER_CHAPTER).coerceIn(0f, 1f) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(4.dp)
+                        .clip(RoundedCornerShape(50)),
+                    color = if (isFullyUnlocked) BakuGoldLight else BakuEmerald,
+                    trackColor = BakuNavyDeep,
+                    strokeCap = StrokeCap.Round
                 )
             }
         }

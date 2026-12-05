@@ -23,7 +23,22 @@ data class PlayerProgress(
     val soundEnabled: Boolean = true,
     val musicEnabled: Boolean = true,
     val adFree: Boolean = false,
-    val savedBoard: SavedBoardSnapshot? = null
+    val savedBoard: SavedBoardSnapshot? = null,
+    val currentStreak: Int = 0,
+    val longestStreak: Int = 0,
+    val lastPlayDate: String? = null,
+    val lastDailyRewardDate: String? = null,
+    val timedModeEnabled: Boolean = false,
+    val fastestTimedSeconds: Int = 0,
+    val unlockedBadges: Set<String> = emptySet(),
+    val dailyWordDate: String? = null,
+    val dailyWordAttempts: List<String> = emptyList(),
+    val dailyWordSolved: Boolean = false,
+    val completedWeeklyKey: String? = null,
+    val completedSeasonalIds: Set<String> = emptySet(),
+    val submittedQuestionCount: Int = 0,
+    val weeklyScore: Int = 0,
+    val weeklyScoreWeekKey: String? = null
 ) {
     fun completedStageCount(chapterId: Int): Int =
         completedStagesByChapter[chapterId]?.size ?: 0
@@ -51,6 +66,9 @@ data class PlayerProgress(
             }
             return PuzzleRepository.TOTAL_CHAPTERS
         }
+
+    val totalScore: Int
+        get() = totalWordsSolved * 20 + totalStagesCompleted * 80 + completedSeasonalIds.size * 120
 }
 
 class ProgressStorage(context: Context) {
@@ -85,18 +103,10 @@ class ProgressStorage(context: Context) {
             }
         }
 
-        val unlockedBooks = HashSet<Int>()
-        val booksJson = prefs.getString(KEY_UNLOCKED_BOOKS, null)
-        if (!booksJson.isNullOrEmpty()) {
-            try {
-                val arr = JSONArray(booksJson)
-                for (i in 0 until arr.length()) {
-                    unlockedBooks.add(arr.getInt(i))
-                }
-            } catch (_: Exception) {
-            }
-        }
-
+        val unlockedBooks = parseIntSet(prefs.getString(KEY_UNLOCKED_BOOKS, null))
+        val unlockedBadges = parseStringSet(prefs.getString(KEY_UNLOCKED_BADGES, null))
+        val dailyAttempts = parseStringList(prefs.getString(KEY_DAILY_WORD_ATTEMPTS, null))
+        val completedSeasonals = parseStringSet(prefs.getString(KEY_COMPLETED_SEASONALS, null))
         val savedBoard = parseBoardSnapshot(prefs.getString(KEY_SAVED_BOARD, null))
 
         return PlayerProgress(
@@ -108,7 +118,22 @@ class ProgressStorage(context: Context) {
             soundEnabled = soundEnabled,
             musicEnabled = musicEnabled,
             adFree = adFree,
-            savedBoard = savedBoard
+            savedBoard = savedBoard,
+            currentStreak = prefs.getInt(KEY_CURRENT_STREAK, 0),
+            longestStreak = prefs.getInt(KEY_LONGEST_STREAK, 0),
+            lastPlayDate = prefs.getString(KEY_LAST_PLAY_DATE, null),
+            lastDailyRewardDate = prefs.getString(KEY_LAST_DAILY_REWARD_DATE, null),
+            timedModeEnabled = prefs.getBoolean(KEY_TIMED_MODE, false),
+            fastestTimedSeconds = prefs.getInt(KEY_FASTEST_TIMED_SEC, 0),
+            unlockedBadges = unlockedBadges,
+            dailyWordDate = prefs.getString(KEY_DAILY_WORD_DATE, null),
+            dailyWordAttempts = dailyAttempts,
+            dailyWordSolved = prefs.getBoolean(KEY_DAILY_WORD_SOLVED, false),
+            completedWeeklyKey = prefs.getString(KEY_COMPLETED_WEEKLY, null),
+            completedSeasonalIds = completedSeasonals,
+            submittedQuestionCount = prefs.getInt(KEY_SUBMITTED_COUNT, 0),
+            weeklyScore = prefs.getInt(KEY_WEEKLY_SCORE, 0),
+            weeklyScoreWeekKey = prefs.getString(KEY_WEEKLY_SCORE_KEY, null)
         )
     }
 
@@ -135,7 +160,61 @@ class ProgressStorage(context: Context) {
             .putBoolean(KEY_MUSIC, progress.musicEnabled)
             .putBoolean(KEY_AD_FREE, progress.adFree)
             .putString(KEY_SAVED_BOARD, boardStr)
+            .putInt(KEY_CURRENT_STREAK, progress.currentStreak)
+            .putInt(KEY_LONGEST_STREAK, progress.longestStreak)
+            .putString(KEY_LAST_PLAY_DATE, progress.lastPlayDate)
+            .putString(KEY_LAST_DAILY_REWARD_DATE, progress.lastDailyRewardDate)
+            .putBoolean(KEY_TIMED_MODE, progress.timedModeEnabled)
+            .putInt(KEY_FASTEST_TIMED_SEC, progress.fastestTimedSeconds)
+            .putString(KEY_UNLOCKED_BADGES, toJsonArrayString(progress.unlockedBadges.sorted()))
+            .putString(KEY_DAILY_WORD_DATE, progress.dailyWordDate)
+            .putString(KEY_DAILY_WORD_ATTEMPTS, toJsonArrayString(progress.dailyWordAttempts))
+            .putBoolean(KEY_DAILY_WORD_SOLVED, progress.dailyWordSolved)
+            .putString(KEY_COMPLETED_WEEKLY, progress.completedWeeklyKey)
+            .putString(KEY_COMPLETED_SEASONALS, toJsonArrayString(progress.completedSeasonalIds.sorted()))
+            .putInt(KEY_SUBMITTED_COUNT, progress.submittedQuestionCount)
+            .putInt(KEY_WEEKLY_SCORE, progress.weeklyScore)
+            .putString(KEY_WEEKLY_SCORE_KEY, progress.weeklyScoreWeekKey)
             .apply()
+    }
+
+    private fun toJsonArrayString(items: List<String>): String {
+        val arr = JSONArray()
+        items.forEach { arr.put(it) }
+        return arr.toString()
+    }
+
+    private fun parseIntSet(raw: String?): Set<Int> {
+        val set = HashSet<Int>()
+        if (raw.isNullOrEmpty()) return set
+        try {
+            val arr = JSONArray(raw)
+            for (i in 0 until arr.length()) set.add(arr.getInt(i))
+        } catch (_: Exception) {
+        }
+        return set
+    }
+
+    private fun parseStringSet(raw: String?): Set<String> {
+        val set = HashSet<String>()
+        if (raw.isNullOrEmpty()) return set
+        try {
+            val arr = JSONArray(raw)
+            for (i in 0 until arr.length()) set.add(arr.getString(i))
+        } catch (_: Exception) {
+        }
+        return set
+    }
+
+    private fun parseStringList(raw: String?): List<String> {
+        val list = ArrayList<String>()
+        if (raw.isNullOrEmpty()) return list
+        try {
+            val arr = JSONArray(raw)
+            for (i in 0 until arr.length()) list.add(arr.getString(i))
+        } catch (_: Exception) {
+        }
+        return list
     }
 
     private fun serializeBoardSnapshot(snapshot: SavedBoardSnapshot): String {
@@ -226,5 +305,20 @@ class ProgressStorage(context: Context) {
         private const val KEY_MUSIC = "music_enabled"
         private const val KEY_AD_FREE = "ad_free"
         private const val KEY_SAVED_BOARD = "saved_board"
+        private const val KEY_CURRENT_STREAK = "current_streak"
+        private const val KEY_LONGEST_STREAK = "longest_streak"
+        private const val KEY_LAST_PLAY_DATE = "last_play_date"
+        private const val KEY_LAST_DAILY_REWARD_DATE = "last_daily_reward_date"
+        private const val KEY_TIMED_MODE = "timed_mode_enabled"
+        private const val KEY_FASTEST_TIMED_SEC = "fastest_timed_seconds"
+        private const val KEY_UNLOCKED_BADGES = "unlocked_badges"
+        private const val KEY_DAILY_WORD_DATE = "daily_word_date"
+        private const val KEY_DAILY_WORD_ATTEMPTS = "daily_word_attempts"
+        private const val KEY_DAILY_WORD_SOLVED = "daily_word_solved"
+        private const val KEY_COMPLETED_WEEKLY = "completed_weekly_key"
+        private const val KEY_COMPLETED_SEASONALS = "completed_seasonal_ids"
+        private const val KEY_SUBMITTED_COUNT = "submitted_question_count"
+        private const val KEY_WEEKLY_SCORE = "weekly_score"
+        private const val KEY_WEEKLY_SCORE_KEY = "weekly_score_week_key"
     }
 }
